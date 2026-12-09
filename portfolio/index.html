@@ -12,8 +12,10 @@
 
 <body>
 
-    <!-- ===== HEADER ===== -->
-    <header>
+    <!-- ===== HEADER (Lab 23-A: flex row; Lab 22-B: id="top") ===== -->
+    <header id="top">
+
+        <canvas id="logo" width="120" height="120"></canvas>
 
         <img
             src="images/image.png"
@@ -22,22 +24,29 @@
             width="200"
             height="200">
 
-        <h1>Selam Wagaye</h1>
-
-        <p class="tagline">Fourth-year Software Engineering student at Addis Ababa Science and Technology University (AASTU).</p>
-
-        <nav>
-            <a href="#about">About Me</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#education">Education</a>
-            <a href="#contact">Contact</a>
-            <a href="projects.html">My Projects Page</a>
-        </nav>
-
-        <button type="button" class="btn" onclick="alert('Thank you for your interest! Please use the contact form below.')">Hire Me</button>
+        <div class="hero-text">
+            <h1>Selam Wagaye</h1>
+            <p class="tagline">Fourth-year Software Engineering student at Addis Ababa Science and Technology University (AASTU).</p>
+            <button type="button" class="btn" onclick="document.getElementById('hireDialog').showModal()">Hire Me</button>
+            <dialog id="hireDialog">
+                <p>Thank you for your interest! Please use the contact form below.</p>
+                <form method="dialog">
+                    <button class="btn">Close</button>
+                </form>
+            </dialog>
+        </div>
 
     </header>
+
+    <!-- ===== NAV (Lab 22-A: sticky; Lab 23-B: flex) ===== -->
+    <nav>
+        <a href="#about">About Me</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+        <a href="projects.html">My Projects Page</a>
+    </nav>
 
     <main>
 
@@ -98,15 +107,18 @@
     }
 }</code></pre>
 
-            <p>Here is the same idea written in C++:</p>
+            <p>Here is the same idea written in Python:</p>
 
-            <pre><code>#include &lt;iostream&gt;
-using namespace std;
+            <!-- Lab 21-C: long comment inside pre to demonstrate horizontal scroll -->
+            <pre><code>for i in range(3):
+    # this loop prints a greeting three times, once for each value of i
+    print("Hello, World!")</code></pre>
 
-int main() {
-    cout &lt;&lt; "Hello, World!" &lt;&lt; endl;
-    return 0;
-}</code></pre>
+            <h3>Hear My Introduction</h3>
+            <audio controls>
+                <source src="audio/introduction.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
 
         </section>
 
@@ -115,55 +127,87 @@ int main() {
 
             <h2>Skills</h2>
 
-            <h3>Technical Skills</h3>
+            <!-- Lab 24-B: skills-grid wrapper -->
+            <div class="skills-grid">
 
-            <ul>
-                <li>Programming Languages
+                <!-- Block 1: Technical Skills nested ul -->
+                <div>
+                    <h3>Technical Skills</h3>
                     <ul>
-                        <li>Java</li>
-                        <li>C++</li>
-                        <li>Python</li>
+                        <li>Programming Languages
+                            <ul>
+                                <li>Java</li>
+                                <li>C++</li>
+                                <li>Python</li>
+                            </ul>
+                        </li>
+                        <li>Web Development
+                            <ul>
+                                <li>HTML</li>
+                                <li>CSS</li>
+                                <li>JavaScript</li>
+                            </ul>
+                        </li>
+                        <li>Soft Skills
+                            <ul>
+                                <li>Problem solving</li>
+                                <li>Teamwork and collaboration</li>
+                                <li>Time management</li>
+                                <li>Attention to detail</li>
+                            </ul>
+                        </li>
                     </ul>
-                </li>
-                <li>Web Development
-                    <ul>
-                        <li>HTML</li>
-                        <li>CSS</li>
-                        <li>JavaScript</li>
-                    </ul>
-                </li>
-                <li>Soft Skills
-                    <ul>
-                        <li>Problem solving</li>
-                        <li>Teamwork and collaboration</li>
-                        <li>Time management</li>
-                        <li>Attention to detail</li>
-                    </ul>
-                </li>
-            </ul>
+                </div>
 
-            <h3>My Learning Roadmap</h3>
+                <!-- Block 2: Skill Levels + bar chart canvas -->
+                <div>
+                    <h3>Skill Levels</h3>
 
-            <ol>
-                <li>HTML structure and content</li>
-                <li>CSS layout and design</li>
-                <li>JavaScript and the DOM</li>
-                <li>PHP and databases</li>
-                <li>Deploy my portfolio online</li>
-            </ol>
+                    <div class="skill-row">
+                        <label class="skill-label" for="lvl-html">HTML</label>
+                        <meter id="lvl-html" min="0" max="100" low="40" high="70" optimum="90" value="85"></meter>
+                    </div>
+                    <div class="skill-row">
+                        <label class="skill-label" for="lvl-css">CSS</label>
+                        <meter id="lvl-css" min="0" max="100" low="40" high="70" optimum="90" value="75"></meter>
+                    </div>
+                    <div class="skill-row">
+                        <label class="skill-label" for="lvl-python">Python</label>
+                        <meter id="lvl-python" min="0" max="100" low="40" high="70" optimum="90" value="70"></meter>
+                    </div>
 
-            <h3>Tools I Use</h3>
+                    <canvas id="skillChart" width="260" height="140"></canvas>
+                </div>
 
-            <dl>
-                <dt>VS Code</dt>
-                <dd>My primary code editor for web development and scripting.</dd>
-                <dt>Chrome DevTools</dt>
-                <dd>Used for inspecting and debugging web pages in the browser.</dd>
-                <dt>Git</dt>
-                <dd>Version control system for tracking changes in my code.</dd>
-                <dt>GitHub</dt>
-                <dd>Cloud platform for hosting and sharing my Git repositories.</dd>
-            </dl>
+                <!-- Block 3: Learning Roadmap -->
+                <div>
+                    <h3>My Learning Roadmap</h3>
+                    <ol>
+                        <li>HTML structure and content</li>
+                        <li>CSS layout and design</li>
+                        <li>JavaScript and the DOM</li>
+                        <li>PHP and databases</li>
+                        <li>Deploy my portfolio online</li>
+                    </ol>
+                </div>
+
+                <!-- Block 4: Tools I Use -->
+                <div>
+                    <h3>Tools I Use</h3>
+                    <!-- Lab 24 Your Turn: dl as grid -->
+                    <dl class="tools-grid">
+                        <dt>VS Code</dt>
+                        <dd>My primary code editor for web development and scripting.</dd>
+                        <dt>Chrome DevTools</dt>
+                        <dd>Used for inspecting and debugging web pages in the browser.</dd>
+                        <dt>Git</dt>
+                        <dd>Version control system for tracking changes in my code.</dd>
+                        <dt>GitHub</dt>
+                        <dd>Cloud platform for hosting and sharing my Git repositories.</dd>
+                    </dl>
+                </div>
+
+            </div><!-- /.skills-grid -->
 
         </section>
 
@@ -177,27 +221,29 @@ int main() {
                 Visit my <a href="projects.html">Projects Page</a> for full details.
             </p>
 
-            <article class="card">
-                <h3>Simple Calculator</h3>
-                <img src="images/calc.jpg" alt="Screenshot of the Simple Calculator project" width="300" height="200">
-                <p>A command-line calculator built in Python that performs basic arithmetic operations. It handles division-by-zero errors gracefully.</p>
-            </article>
+            <!-- Lab 24-A: project-grid wrapper -->
+            <div class="project-grid">
 
-            <article class="card">
-                <h3>Library Management System</h3>
-                <img src="images/libr.jpg" alt="Screenshot of the Library Management System project" width="300" height="200">
-                <p>A console-based C++ application that lets a librarian add books, search, borrow and return books, and view the full catalogue.</p>
-            </article>
+                <article class="card">
+                    <h3>Simple Calculator</h3>
+                    <img src="images/calc.jpg" alt="Screenshot of the Simple Calculator project" width="300" height="200">
+                    <p>A command-line calculator built in Python that performs basic arithmetic operations. It handles division-by-zero errors gracefully.</p>
+                </article>
 
-            <article class="card">
-                <h3>Student Grade Tracker</h3>
-                <p>A Python script that reads student names and scores from a file, calculates averages, and outputs a formatted grade report.</p>
-            </article>
+                <article class="card">
+                    <h3>Library Management System <span class="badge">New</span></h3>
+                    <img src="images/libr.jpg" alt="Screenshot of the Library Management System project" width="300" height="200">
+                    <p>A console-based C++ application that lets a librarian add books, search, borrow and return books, and view the full catalogue.</p>
+                </article>
 
-            <article class="card">
-                <h3>Personal Portfolio Website</h3>
-                <p>This very website &#8212; built using HTML5 and CSS as part of the AASTU Web Development laboratory assignments.</p>
-            </article>
+                <article class="card">
+                    <h3>My First Program</h3>
+                    <p>A Python script that reads student names and scores from a file, calculates averages, and outputs a formatted grade report.</p>
+                </article>
+
+            </div><!-- /.project-grid -->
+
+            <p><a href="projects.html">See all my projects &#8594;</a></p>
 
         </section>
 
@@ -220,62 +266,64 @@ int main() {
                 <em>Note: Grade values below are sample/placeholder data and do not represent actual results.</em>
             </p>
 
-            <table>
-                <caption>Academic Record &#8212; BSc in Software Engineering</caption>
-                <thead>
-                    <tr>
-                        <th>Year</th>
-                        <th>Semester</th>
-                        <th>Course</th>
-                        <th>Credit Hours</th>
-                        <th>Grade</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td rowspan="4">Year 1</td>
-                        <td rowspan="2">Semester 1</td>
-                        <td>Introduction to Programming</td>
-                        <td>3</td>
-                        <td>B+</td>
-                    </tr>
-                    <tr>
-                        <td>Discrete Mathematics</td>
-                        <td>3</td>
-                        <td>B-</td>
-                    </tr>
-                    <tr>
-                        <td rowspan="2">Semester 2</td>
-                        <td>Object-Oriented Programming</td>
-                        <td>3</td>
-                        <td>B</td>
-                    </tr>
-                    <tr>
-                        <td>Data Structures</td>
-                        <td>3</td>
-                        <td>A-</td>
-                    </tr>
-                    <tr>
-                        <td rowspan="2">Year 2</td>
-                        <td rowspan="2">Semester 1</td>
-                        <td>Database Systems</td>
-                        <td>3</td>
-                        <td>B+</td>
-                    </tr>
-                    <tr>
-                        <td>Internet Programming I</td>
-                        <td>3</td>
-                        <td>A-</td>
-                    </tr>
-                </tbody>
-                <tfoot>
-                    <tr>
-                        <td colspan="3">Total Credit Hours</td>
-                        <td>18</td>
-                        <td></td>
-                    </tr>
-                </tfoot>
-            </table>
+            <div class="table-wrap">
+                <table>
+                    <caption>Academic Record &#8212; BSc in Software Engineering</caption>
+                    <thead>
+                        <tr>
+                            <th>Year</th>
+                            <th>Semester</th>
+                            <th>Course</th>
+                            <th>Credit Hours</th>
+                            <th>Grade</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td rowspan="4">Year 1</td>
+                            <td rowspan="2">Semester 1</td>
+                            <td>Introduction to Programming</td>
+                            <td>3</td>
+                            <td>B+</td>
+                        </tr>
+                        <tr>
+                            <td>Discrete Mathematics</td>
+                            <td>3</td>
+                            <td>B-</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="2">Semester 2</td>
+                            <td>Object-Oriented Programming</td>
+                            <td>3</td>
+                            <td>B</td>
+                        </tr>
+                        <tr>
+                            <td>Data Structures</td>
+                            <td>3</td>
+                            <td>A-</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="2">Year 2</td>
+                            <td rowspan="2">Semester 1</td>
+                            <td>Database Systems</td>
+                            <td>3</td>
+                            <td>B+</td>
+                        </tr>
+                        <tr>
+                            <td>Internet Programming I</td>
+                            <td>3</td>
+                            <td>A-</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="3">Total Credit Hours</td>
+                            <td>18</td>
+                            <td></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
 
         </section>
 
@@ -286,21 +334,26 @@ int main() {
 
             <p>I would love to connect! Reach me through any of the channels below.</p>
 
-            <p>
-                Email: <a href="mailto:selamwagaye22@gmail.com">selamwagaye22@gmail.com</a><br>
-                Phone: <a href="tel:+25170720916">+251 707 20916</a><br>
-                GitHub: <a href="https://github.com/Se-lu" target="_blank">github.com/Se-lu</a><br>
-                LinkedIn: <a href="https://www.linkedin.com/in/selam-wagaye" target="_blank">linkedin.com/in/selam-wagaye</a><br>
-                Location: Addis Ababa, Ethiopia
-            </p>
+            <!-- Lab 23-C: contact chips wrapper -->
+            <div class="contact-links">
+                <p>
+                    <a href="mailto:selamwagaye22@gmail.com">selamwagaye22@gmail.com</a>
+                </p>
+                <p>
+                    <a href="tel:+25170720916">+251 707 20916</a>
+                </p>
+                <p>
+                    <a href="https://github.com/Se-lu" target="_blank">github.com/Se-lu</a>
+                </p>
+                <p>
+                    <a href="https://www.linkedin.com/in/selam-wagaye" target="_blank">linkedin.com/in/selam-wagaye</a>
+                </p>
+                <p>
+                    <a href="files/selam_cv.pdf" download>Download My CV (PDF)</a>
+                </p>
+            </div>
 
-            <p>
-                <a href="files/selam_cv.pdf" download>Download My CV (PDF)</a>
-            </p>
-
-            <p>
-                HTML standards reference: <a href="https://www.w3.org" target="_blank">W3C &#8212; World Wide Web Consortium</a>
-            </p>
+            <p>Location: Addis Ababa, Ethiopia</p>
 
             <h3>Connect With Me</h3>
 
@@ -349,6 +402,26 @@ int main() {
         <p>&copy; 2026 Selam Wagaye. All rights reserved.</p>
         <p>Last updated: November 4, 2026</p>
     </footer>
+
+    <!-- Lab 22-B: Fixed back-to-top link -->
+    <a href="#top" class="back-to-top">&#8593; Top</a>
+
+    <script>
+        // Draw logo on canvas
+        const logo = document.getElementById('logo');
+        if (logo && logo.getContext) {
+            const ctx = logo.getContext('2d');
+            ctx.fillStyle = '#1f5fa8';
+            ctx.beginPath();
+            ctx.arc(60, 60, 50, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = 'white';
+            ctx.font = 'bold 36px Poppins, Arial, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('SW', 60, 62);
+        }
+    </script>
 
 </body>
 </html>

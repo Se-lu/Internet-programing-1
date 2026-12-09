@@ -12,17 +12,21 @@
 
 <body>
 
-    <header>
-        <h1>Thank You!</h1>
-        <p class="tagline">Your message has been received.</p>
-        <nav>
-            <a href="index.html">&#8592; Back to Home</a>
-        </nav>
+    <header id="top">
+        <div class="hero-text">
+            <h1>Thank You!</h1>
+            <p class="tagline">Your message has been received.</p>
+        </div>
     </header>
 
-    <main>
+    <nav>
+        <a href="index.html">&#8592; Back to Home</a>
+    </nav>
 
-        <section>
+    <!-- Lab 22-E: thanks-page position relative, thanks-box absolutely centred -->
+    <main class="thanks-page">
+
+        <div class="thanks-box">
             <h2>Message Sent</h2>
 
             <p>Your message has been sent. I will reply within two days.</p>
@@ -30,7 +34,7 @@
             <p>Your message was sent with GET, so it may appear in the URL.</p>
 
             <p><a href="index.html">&#8592; Back to Home</a></p>
-        </section>
+        </div>
 
     </main>
 
@@ -38,6 +42,8 @@
         <p>&copy; 2026 Selam Wagaye. All rights reserved.</p>
         <p>Last updated: November 4, 2026</p>
     </footer>
+
+    <a href="#top" class="back-to-top">&#8593; Top</a>
 
 </body>
 </html>

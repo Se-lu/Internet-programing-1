@@ -1,20 +1,28 @@
 /* ==========================================================================
    Portfolio stylesheet — Selam Wagaye
    Chapter 3 (Part I): Styling with CSS
+   Chapter 3 (Part II): Layout, Responsive Design and Animation
    Shared by index.html, projects.html and thanks.html
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   COLOUR PALETTE (Lab 16)
-   Primary  : #1f5fa8  = rgb(31, 95, 168)  = hsl(212, 69%, 39%)
-   Dark     : #0d2c54  (header gradient end, footer)
-   Accent   : #ff9800  (orange – Hire me button, aside border, hover)
-   Light bg : #f4f7fb  (page background)
-   Text     : #222222
-   Grey     : #666666 (tagline, secondary button)
-   Named    : orange, white, purple, red are used for link states
-   Formats used below: named (orange), hex (#1f5fa8), rgb(), rgba(), hsl()
+   LAB 25-B  CSS CUSTOM PROPERTIES (:root variables)
+   Replaces the old hand-written colour palette comment.
    -------------------------------------------------------------------------- */
+:root {
+  --primary:      #1f5fa8;
+  --primary-dark: #0b2d55;
+  --accent:       hsl(37, 91%, 55%);
+  --text:         #22313f;
+  --muted:        #5a6b7d;
+  --bg:           #f4f6f9;
+  --surface:      white;
+  --border:       #d5dde8;
+  --overlay:      rgba(255, 255, 255, 0.88);
+  --glow:         #fff3dc;
+  --space:        1rem;
+  --radius:       0.5rem;   /* Lab 25 Your Turn */
+}
 
 
 /* ==========================================================================
@@ -37,14 +45,14 @@ body {
   font-family: 'Poppins', Arial, sans-serif;
   font-size: 1rem;
   line-height: 1.6;
-  color: #222222;
-  background-color: #f4f7fb;
+  color: var(--text);
+  background-color: var(--bg);
 }
 
 /* Lab 17-B: grouping selector */
 h1, h2, h3 {
   font-family: 'Poppins', Arial, sans-serif;
-  color: #0d2c54;
+  color: var(--primary-dark);
   line-height: 1.2;
   font-weight: 600;
 }
@@ -79,12 +87,6 @@ code, pre {
   font-family: 'Courier New', monospace;
 }
 
-pre {
-  background-color: #eef2f7;
-  padding: 1rem;
-  overflow-x: auto;
-}
-
 mark {
   background-color: rgba(245, 166, 35, 0.35);
 }
@@ -97,7 +99,7 @@ a {
 }
 
 a:link {
-  color: #1f5fa8;
+  color: var(--primary);
 }
 
 a:visited {
@@ -119,7 +121,7 @@ a:active {
 main {
   max-width: 900px;
   margin: 0 auto;
-  padding: 0 1rem;
+  padding: 0 var(--space);
 }
 
 header {
@@ -135,12 +137,11 @@ footer {
 
 /* ==========================================================================
    LAB 20-A  HEADER – two stacked backgrounds (pattern on top, gradient below)
-   Paths are relative to THIS css file, so go up one folder: ../images/
    ========================================================================== */
 header {
   background-image:
     url("../images/pattern.png"),
-    linear-gradient(135deg, #1f5fa8, #0d2c54);
+    linear-gradient(135deg, var(--primary), var(--primary-dark));
   background-repeat: repeat, no-repeat;
 }
 
@@ -155,15 +156,19 @@ header .tagline {
   color: rgba(255, 255, 255, 0.85);
 }
 
-header nav a:link,
-header nav a:visited {
+/* Lab 22-A: updated selectors — nav moved outside header */
+nav a:link,
+nav a:visited {
   color: white;
   border-color: rgba(255, 255, 255, 0.5);
 }
 
-header nav a:hover {
+nav a:hover {
   background-color: rgba(255, 255, 255, 0.2);
   color: white;
+  /* Lab 22 Your Turn: lift hovered links slightly (preserves flow space) */
+  position: relative;
+  top: -3px;
 }
 
 header .btn {
@@ -175,11 +180,10 @@ header .btn:hover {
   background-color: #e68900;
 }
 
-/* Logo + header photo: block + auto margins = centred */
+/* Logo + header photo */
 #logo,
 header img {
-  display: block;
-  margin: 0 auto 1rem;
+  margin: 0;   /* Lab 23-A reset: flex gap handles spacing */
 }
 
 #logo {
@@ -200,7 +204,7 @@ header img {
    ========================================================================== */
 .tagline {
   text-align: center;
-  color: #666666;
+  color: var(--muted);
   font-size: 1.1rem;
   letter-spacing: 1px;
 }
@@ -210,7 +214,7 @@ nav a {
   display: inline-block;
   padding: 0.4rem 0.9rem;
   margin: 0.25rem;
-  border: 1px solid #1f5fa8;
+  border: 1px solid var(--primary);
   border-radius: 4px;
   font-weight: 600;
   text-transform: uppercase;
@@ -220,7 +224,7 @@ nav a {
 /* .card > p – child: only <p> directly inside a card */
 .card > p {
   margin: 0.5rem 0;
-  color: #333333;
+  color: var(--muted);
 }
 
 /* h2 + p – adjacent sibling */
@@ -250,10 +254,10 @@ legend ~ label {
   display: inline-block;
   padding: 0.6rem 1.2rem;
   margin: 0.5rem 0.25rem;
-  background-color: #1f5fa8;
+  background-color: var(--primary);
   color: white;
   border: none;
-  border-radius: 4px;
+  border-radius: var(--radius);
   cursor: pointer;
 }
 
@@ -273,7 +277,7 @@ legend ~ label {
    LAB 18-A  ATTRIBUTE SELECTORS
    ========================================================================== */
 abbr[title] {
-  border-bottom: 1px dotted #1f5fa8;
+  border-bottom: 1px dotted var(--primary);
   cursor: help;
   text-decoration: none;
 }
@@ -292,14 +296,16 @@ textarea {
   font-family: inherit;
   font-size: 1rem;
   padding: 0.5rem;
-  border: 2px solid #1f5fa8;
+  border: 2px solid var(--primary);
   border-radius: 4px;
   width: 100%;
   max-width: 100%;
+  background-color: var(--surface);
+  color: var(--text);
 }
 
 input[type="email"] {
-  border-color: hsl(212, 69%, 39%);
+  border-color: var(--primary);
 }
 
 textarea {
@@ -311,7 +317,7 @@ textarea {
    ========================================================================== */
 h2::before {
   content: "// ";
-  color: orange;
+  color: var(--accent);
 }
 
 h2 + p::first-line {
@@ -334,12 +340,6 @@ a[href$=".pdf"]::before {
   content: "\2B07  ";            /* ⬇ download */
 }
 
-/* decorated h2 heading prefix */
-h2::before {
-  content: "// ";
-  color: hsl(37, 91%, 55%);
-}
-
 /* ==========================================================================
    LAB 18-C  POSITION PSEUDO-CLASSES
    ========================================================================== */
@@ -352,12 +352,12 @@ tbody tr:nth-child(even) {
 }
 
 /* ==========================================================================
-   LAB 19  TABLES AND LISTS (replaces border, cellpadding, cellspacing, type)
+   LAB 19  TABLES AND LISTS
    ========================================================================== */
 table {
   border-collapse: collapse;
   margin: 1rem 0;
-  background-color: white;
+  background-color: var(--surface);
   width: 100%;
 }
 
@@ -368,7 +368,7 @@ th, td {
 }
 
 th {
-  background-color: #1f5fa8;
+  background-color: var(--primary);
   color: white;
 }
 
@@ -406,16 +406,14 @@ label[for^="lvl"] {
 }
 
 .card {
-  background-color: white;
-  border: 1px solid #c3d1e6;
-  border-radius: 8px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   padding: 1rem 1.5rem;
   margin: 1rem 0;
   max-width: 100%;
-}
-
-.card:hover {
-  background-color: #f0f4fa;
+  /* Lab 22-C: positioned ancestor for .badge */
+  position: relative;
 }
 
 .card img,
@@ -443,11 +441,12 @@ iframe {
 }
 
 fieldset {
-  border: 2px solid #d5dde8;
+  border: 2px solid var(--border);
   border-radius: 6px;
   padding: 1rem;
   margin: 0 0 1rem;
   max-width: 100%;
+  min-width: 0;   /* Lab 26-B: prevent fieldset overflow */
 }
 
 legend {
@@ -460,7 +459,7 @@ legend {
    ========================================================================== */
 #contact {
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)),
+    linear-gradient(var(--overlay), var(--overlay)),
     url("../images/contact-bg.jpg");
   background-size: cover;
   background-position: center;
@@ -473,13 +472,13 @@ legend {
    ========================================================================== */
 aside {
   padding: 1rem 1.25rem;
-  border-left: 6px solid hsl(37, 91%, 55%);
-  background-image: radial-gradient(circle at top left, #fff3dc, white 70%);
-  background-color: white;
+  border-left: 6px solid var(--accent);
+  background-image: radial-gradient(circle at top left, var(--glow), var(--surface) 70%);
+  background-color: var(--surface);
 }
 
 footer {
-  background-color: #0d2c54;
+  background-color: var(--primary-dark);
   color: rgba(255, 255, 255, 0.75);
 }
 
@@ -504,4 +503,396 @@ dialog::backdrop {
 @media print {
   body { font-size: 12pt; }
   main { max-width: 18cm; }
+}
+
+
+/* ==========================================================================
+   CHAPTER 3 — PART II: LAYOUT, RESPONSIVE DESIGN AND ANIMATION
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   LAB 21: Float and overflow
+   -------------------------------------------------------------------------- */
+
+/* Part A: Float project screenshots left with breathing-room margins */
+.screenshot {
+  float: left;
+  width: 45%;
+  margin: 0 1.5rem 1rem 0;
+}
+
+/* Part B: Clear float before later headings and details inside cards
+   so they always start below the floated image, not beside it.          */
+.card h3,
+.card details {
+  clear: both;
+}
+
+/* Part B: Cards self-contain their floated children — without this the
+   image would hang below the card's visible bottom edge.                */
+.card {
+  overflow: auto;
+}
+
+/* Part C: Scrollable dark code box — demonstrates overflow: auto      */
+pre {
+  background-color: #22313f;
+  color: #e4e9f0;
+  padding: 1rem;
+  overflow: auto;
+}
+
+/* --------------------------------------------------------------------------
+   LAB 22: Position, z-index, Centring
+   -------------------------------------------------------------------------- */
+
+/* Part A: Sticky navigation bar pinned below the header */
+body > nav {
+  position: sticky;
+  top: 0;
+  background-color: var(--primary-dark);
+  text-align: center;
+  padding: 0.5rem;
+  z-index: 100;   /* Part D: stack above scrolling content */
+}
+
+/* Part B: Fixed "Back to top" button — always visible bottom-right */
+a.back-to-top {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  background-color: var(--accent);
+  color: #22313f;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  border-radius: var(--radius);
+  z-index: 100;   /* Part D */
+}
+
+/* Part C: "New" badge — absolute child inside the relatively-positioned .card */
+.badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background-color: var(--accent);
+  color: #22313f;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 1rem;
+}
+
+/* Part E: Centred thanks box using 2-D transform */
+.thanks-page {
+  position: relative;
+  min-height: 60vh;
+}
+
+.thanks-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  max-width: 420px;
+  padding: 2rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   LAB 23: Flexbox
+   -------------------------------------------------------------------------- */
+
+/* Part A: Header becomes a centred flex row */
+header {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* Part A: hero-text block left-aligns its own content */
+.hero-text,
+.hero-text h1,
+.hero-text .tagline {
+  text-align: left;
+}
+
+.hero-text h1 {
+  margin: 0 0 0.5rem;
+}
+
+/* Part B: Nav as a flex row that wraps on narrow screens */
+body > nav {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: center;
+}
+
+/* Part B: Footer separates left and right items */
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+
+footer p {
+  margin: 0.25rem 0;
+}
+
+/* Part C: Contact info as wrapped chip row */
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.contact-links p {
+  margin: 0;
+  padding: 0.4rem 0.8rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* Your Turn: Skill Levels rows — label + meter side by side */
+.skill-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.4rem 0;
+}
+
+/* --------------------------------------------------------------------------
+   LAB 24: Grid
+   -------------------------------------------------------------------------- */
+
+/* Part A: Three equal project cards in a row */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.project-grid .card {
+  margin: 0;
+}
+
+/* Part B: Skills section in a 2×2 grid */
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 2rem;
+  row-gap: 1rem;
+}
+
+/* Your Turn: Tools definition list as a two-column grid */
+.tools-grid {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 1rem;
+}
+
+/* Remove the default left indent on dd so it aligns as a grid item */
+.tools-grid dd {
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   LAB 25: CSS Variables  (variables defined in :root at the top)
+   -------------------------------------------------------------------------- */
+/* No new rule blocks needed here — the variables are declared above
+   and all colour references in this file already use var().           */
+
+/* --------------------------------------------------------------------------
+   LAB 26: Responsive design
+   -------------------------------------------------------------------------- */
+
+/* Part B: Global overflow safeguards */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+select,
+textarea {
+  max-width: 100%;
+}
+
+/* Part B: Horizontally scrollable table wrapper */
+.table-wrap {
+  overflow-x: auto;
+}
+
+/* Part C: 2-column project grid on medium screens */
+@media (max-width: 900px) {
+  .project-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Part C: Single-column stacked layout on phones */
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+  }
+
+  .hero-text,
+  .hero-text h1,
+  .hero-text .tagline {
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  .project-grid,
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Full-width screenshots on narrow screens — no float */
+  .screenshot {
+    float: none;
+    width: 100%;
+    margin: 0 0 1rem;
+  }
+
+  section,
+  aside {
+    padding: 1rem;
+  }
+
+  nav a {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.8rem;
+  }
+
+  footer {
+    flex-direction: column;
+  }
+}
+
+/* Part D: Automatic dark mode — override :root variables only */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary:      #6ea8ff;
+    --text:         #e4e9f0;
+    --muted:        #a9b6c6;
+    --bg:           #0f1722;
+    --surface:      #1b2635;
+    --border:       #2c3a4d;
+    --overlay:      rgba(15, 23, 34, 0.9);
+    --glow:         #3a2e17;
+  }
+
+  mark {
+    color: var(--text);
+  }
+}
+
+/* Your Turn: Minimum 44 px touch targets on coarse-pointer devices */
+@media (pointer: coarse) {
+  .btn,
+  nav a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   LAB 27: Transitions and animations
+   -------------------------------------------------------------------------- */
+
+/* Part A: Smooth background-colour transitions on interactive elements */
+.btn,
+nav a {
+  transition: background-color 0.3s ease;
+}
+
+/* Part A: Fade card images on hover */
+.card img {
+  transition: opacity 0.3s ease;
+}
+
+/* Part A: Lift card on hover — guard with (hover: hover) so it
+   never fires on touch-only devices (which fire then get stuck).  */
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+  }
+}
+
+/* Part B: Keyframe — hero text fades up on page load */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-text {
+  animation: fadeUp 0.8s ease-out 0.2s both;
+}
+
+/* Part B: Keyframe — logo spins once on load */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+#logo {
+  animation: spin 1s ease-out;
+}
+
+/* Part B: Keyframe — badge pulses continuously */
+@keyframes pulse {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+.badge {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Your Turn: bounce on the Back-to-top link.
+   Decided: constant bounce on a small UI chrome element is distracting,
+   so the bounce keyframe is defined but NOT applied — it is commented out
+   below. Uncomment the .back-to-top rule to test it.                    */
+@keyframes bounce {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+
+/* Uncomment to apply:
+.back-to-top {
+  animation: bounce 1s ease-in-out infinite alternate;
+}
+*/
+
+/* Part C: Respect reduced-motion preference — disable all motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
 }

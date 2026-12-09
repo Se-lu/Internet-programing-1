@@ -12,15 +12,16 @@
 
 <body>
 
-    <header>
+    <header id="top">
         <h1>My Projects</h1>
         <p class="tagline">Details of every project I have built.</p>
-        <nav>
-            <a href="index.html">&#8592; Back to Home</a>
-            <a href="index.html#projects">Projects Overview</a>
-            <a href="index.html#contact">Contact</a>
-        </nav>
     </header>
+
+    <nav>
+        <a href="index.html">&#8592; Back to Home</a>
+        <a href="index.html#projects">Projects Overview</a>
+        <a href="index.html#contact">Contact</a>
+    </nav>
 
     <main>
 
@@ -28,37 +29,39 @@
         <section>
             <h2>Project Summary</h2>
 
-            <table>
-                <caption>Project Summary</caption>
-                <thead>
-                    <tr>
-                        <th>Project</th>
-                        <th>Language</th>
-                        <th>Year</th>
-                        <th>Link</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Simple Calculator</td>
-                        <td>Python</td>
-                        <td>2024</td>
-                        <td><a href="#calculator">Details</a></td>
-                    </tr>
-                    <tr>
-                        <td>Library Management System</td>
-                        <td>C++</td>
-                        <td>2025</td>
-                        <td><a href="#library">Details</a></td>
-                    </tr>
-                </tbody>
-                <tfoot>
-                    <tr>
-                        <td colspan="3">Total projects</td>
-                        <td>2</td>
-                    </tr>
-                </tfoot>
-            </table>
+            <div class="table-wrap">
+                <table>
+                    <caption>Project Summary</caption>
+                    <thead>
+                        <tr>
+                            <th>Project</th>
+                            <th>Language</th>
+                            <th>Year</th>
+                            <th>Link</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Simple Calculator</td>
+                            <td>Python</td>
+                            <td>2024</td>
+                            <td><a href="#calculator">Details</a></td>
+                        </tr>
+                        <tr>
+                            <td>Library Management System</td>
+                            <td>C++</td>
+                            <td>2025</td>
+                            <td><a href="#library">Details</a></td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="3">Total projects</td>
+                            <td>2</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
         </section>
 
         <!-- ===== PROJECT 1: SIMPLE CALCULATOR ===== -->
@@ -66,21 +69,13 @@
             <article class="card">
                 <h2>Simple Calculator</h2>
 
-<<<<<<< HEAD
                 <img
+                    class="screenshot"
                     src="images/calc.jpg"
                     alt="Screenshot of the Simple Calculator project"
                     title="Simple Calculator"
                     width="300"
                     height="200">
-=======
-            <img
-                src="images/calc.jpg"
-                alt="Screenshot of the Simple Calculator project"
-                title="Simple Calculator"
-                width="300"
-                height="200">
->>>>>>> 711db350db82fe188933f2ca5a13b39e2110f540
 
                 <p>
                     This calculator <strong>adds, subtracts, multiplies, and divides</strong>
@@ -117,21 +112,13 @@
             <article class="card">
                 <h2>Library Management System</h2>
 
-<<<<<<< HEAD
                 <img
+                    class="screenshot"
                     src="images/libr.jpg"
                     alt="Screenshot of the Library Management System project"
                     title="Library Management System"
                     width="300"
                     height="200">
-=======
-            <img
-                src="images/libr.jpg"
-                alt="Screenshot of the Library Management System project"
-                title="Library Management System"
-                width="300"
-                height="200">
->>>>>>> 711db350db82fe188933f2ca5a13b39e2110f540
 
                 <p>
                     A console program for <strong>borrowing and returning books</strong>.
@@ -176,6 +163,8 @@
         <p>&copy; 2026 Selam Wagaye. All rights reserved.</p>
         <p>Last updated: November 4, 2026</p>
     </footer>
+
+    <a href="#top" class="back-to-top">&#8593; Top</a>
 
 </body>
 </html>
