@@ -1,0 +1,507 @@
+/* ==========================================================================
+   Portfolio stylesheet — Selam Wagaye
+   Chapter 3 (Part I): Styling with CSS
+   Shared by index.html, projects.html and thanks.html
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   COLOUR PALETTE (Lab 16)
+   Primary  : #1f5fa8  = rgb(31, 95, 168)  = hsl(212, 69%, 39%)
+   Dark     : #0d2c54  (header gradient end, footer)
+   Accent   : #ff9800  (orange – Hire me button, aside border, hover)
+   Light bg : #f4f7fb  (page background)
+   Text     : #222222
+   Grey     : #666666 (tagline, secondary button)
+   Named    : orange, white, purple, red are used for link states
+   Formats used below: named (orange), hex (#1f5fa8), rgb(), rgba(), hsl()
+   -------------------------------------------------------------------------- */
+
+
+/* ==========================================================================
+   LAB 19  UNIVERSAL RESET
+   border-box means width INCLUDES padding + border.
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   LAB 16  ROOT FONT SIZE, BODY, TYPOGRAPHY
+   ========================================================================== */
+html {
+  font-size: 16px;               /* 1rem = 16px */
+}
+
+body {
+  margin: 0;                     /* remove default body margin */
+  font-family: 'Poppins', Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #222222;
+  background-color: #f4f7fb;
+}
+
+/* Lab 17-B: grouping selector */
+h1, h2, h3 {
+  font-family: 'Poppins', Arial, sans-serif;
+  color: #0d2c54;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 2.5rem;
+  text-align: center;
+  font-weight: 700;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+h2 {
+  font-size: 1.8rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+h3 {
+  font-size: 1.2rem;
+}
+
+blockquote {
+  font-size: 1.2em;
+  font-style: italic;
+  margin: 1rem 0;
+  padding-left: 1rem;
+  border-left: 4px solid orange;
+}
+
+code, pre {
+  font-family: 'Courier New', monospace;
+}
+
+pre {
+  background-color: #eef2f7;
+  padding: 1rem;
+  overflow-x: auto;
+}
+
+mark {
+  background-color: rgba(245, 166, 35, 0.35);
+}
+
+/* ==========================================================================
+   LAB 18-C  LINK STATES – LVHA order
+   ========================================================================== */
+a {
+  text-decoration: none;
+}
+
+a:link {
+  color: #1f5fa8;
+}
+
+a:visited {
+  color: purple;
+}
+
+a:hover {
+  color: orange;
+  text-decoration: underline;
+}
+
+a:active {
+  color: red;
+}
+
+/* ==========================================================================
+   LAB 19  LAYOUT
+   ========================================================================== */
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+header {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+footer {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  margin-top: 2rem;
+}
+
+/* ==========================================================================
+   LAB 20-A  HEADER – two stacked backgrounds (pattern on top, gradient below)
+   Paths are relative to THIS css file, so go up one folder: ../images/
+   ========================================================================== */
+header {
+  background-image:
+    url("../images/pattern.png"),
+    linear-gradient(135deg, #1f5fa8, #0d2c54);
+  background-repeat: repeat, no-repeat;
+}
+
+/* ==========================================================================
+   LAB 20-B  HEADER TEXT – higher specificity overrides general rules
+   ========================================================================== */
+header h1 {
+  color: white;
+}
+
+header .tagline {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+header nav a:link,
+header nav a:visited {
+  color: white;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+header nav a:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+header .btn {
+  background-color: orange;
+  color: #0d2c54;
+}
+
+header .btn:hover {
+  background-color: #e68900;
+}
+
+/* Logo + header photo: block + auto margins = centred */
+#logo,
+header img {
+  display: block;
+  margin: 0 auto 1rem;
+}
+
+#logo {
+  width: 20vw;
+  max-width: 120px;
+  height: auto;
+}
+
+header img {
+  max-width: 160px;
+  height: auto;
+  border: 4px solid white;
+  border-radius: 50%;
+}
+
+/* ==========================================================================
+   LAB 17  CLASS, ID AND COMBINATOR SELECTORS
+   ========================================================================== */
+.tagline {
+  text-align: center;
+  color: #666666;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+}
+
+/* nav a – descendant: every <a> inside <nav> */
+nav a {
+  display: inline-block;
+  padding: 0.4rem 0.9rem;
+  margin: 0.25rem;
+  border: 1px solid #1f5fa8;
+  border-radius: 4px;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+
+/* .card > p – child: only <p> directly inside a card */
+.card > p {
+  margin: 0.5rem 0;
+  color: #333333;
+}
+
+/* h2 + p – adjacent sibling */
+h2 + p {
+  font-size: 1.1rem;
+}
+
+/* legend ~ label – general sibling */
+legend ~ label {
+  display: block;
+  margin-top: 0.75rem;
+  font-weight: 600;
+}
+
+/* ID selector */
+#contact {
+  padding: 1.5rem;
+  border-radius: 8px;
+}
+
+/* ==========================================================================
+   LAB 17 / 19  BUTTONS
+   ========================================================================== */
+.btn {
+  font-family: inherit;
+  font-size: 1rem;
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  margin: 0.5rem 0.25rem;
+  background-color: #1f5fa8;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background-color: #174a85;
+}
+
+.btn-secondary {
+  background-color: #888888;
+}
+
+.btn-secondary:hover {
+  background-color: #666666;
+}
+
+/* ==========================================================================
+   LAB 18-A  ATTRIBUTE SELECTORS
+   ========================================================================== */
+abbr[title] {
+  border-bottom: 1px dotted #1f5fa8;
+  cursor: help;
+  text-decoration: none;
+}
+
+[class*="btn"] {
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 0.5rem;
+  border: 2px solid #1f5fa8;
+  border-radius: 4px;
+  width: 100%;
+  max-width: 100%;
+}
+
+input[type="email"] {
+  border-color: hsl(212, 69%, 39%);
+}
+
+textarea {
+  min-height: 6rem;
+}
+
+/* ==========================================================================
+   LAB 18-B  PSEUDO-ELEMENTS + ATTRIBUTE SELECTORS = LINK ICONS
+   ========================================================================== */
+h2::before {
+  content: "// ";
+  color: orange;
+}
+
+h2 + p::first-line {
+  font-weight: 700;
+}
+
+a[href^="http"]::after {
+  content: " \2197";             /* ↗ external link */
+}
+
+a[href^="mailto:"]::before {
+  content: "\2709  ";            /* ✉ email */
+}
+
+a[href^="tel:"]::before {
+  content: "\260E  ";            /* ☎ phone */
+}
+
+a[href$=".pdf"]::before {
+  content: "\2B07  ";            /* ⬇ download */
+}
+
+/* decorated h2 heading prefix */
+h2::before {
+  content: "// ";
+  color: hsl(37, 91%, 55%);
+}
+
+/* ==========================================================================
+   LAB 18-C  POSITION PSEUDO-CLASSES
+   ========================================================================== */
+ol li:first-child {
+  font-weight: 700;
+}
+
+tbody tr:nth-child(even) {
+  background-color: hsl(212, 60%, 94%);
+}
+
+/* ==========================================================================
+   LAB 19  TABLES AND LISTS (replaces border, cellpadding, cellspacing, type)
+   ========================================================================== */
+table {
+  border-collapse: collapse;
+  margin: 1rem 0;
+  background-color: white;
+  width: 100%;
+}
+
+th, td {
+  border: 1px solid #c3d1e6;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+th {
+  background-color: #1f5fa8;
+  color: white;
+}
+
+caption {
+  font-weight: 700;
+  padding: 0.5rem;
+}
+
+ul ul {
+  list-style-type: square;
+}
+
+/* ==========================================================================
+   LAB 19  SECTIONS, CARDS, MEDIA, FORMS
+   ========================================================================== */
+section,
+aside {
+  margin: 1.5rem 0;
+  padding: 1rem;
+}
+
+section {
+  border-bottom: 1px solid #c3d1e6;
+}
+
+.skill-label {
+  display: inline-block;
+  width: 8rem;
+  font-weight: 600;
+}
+
+label[for^="lvl"] {
+  display: inline-block;
+  width: 7rem;
+}
+
+.card {
+  background-color: white;
+  border: 1px solid #c3d1e6;
+  border-radius: 8px;
+  padding: 1rem 1.5rem;
+  margin: 1rem 0;
+  max-width: 100%;
+}
+
+.card:hover {
+  background-color: #f0f4fa;
+}
+
+.card img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  opacity: 0.85;
+}
+
+.card img:hover {
+  opacity: 1;
+}
+
+iframe {
+  display: block;
+  max-width: 100%;
+  margin: 1rem 0;
+  border: 1px solid #c3d1e6;
+}
+
+.btn {
+  padding: 0.6rem 1.2rem;
+  margin: 0.5rem 0.25rem 0 0;
+}
+
+fieldset {
+  border: 2px solid #d5dde8;
+  border-radius: 6px;
+  padding: 1rem;
+  margin: 0 0 1rem;
+  max-width: 100%;
+}
+
+legend {
+  padding: 0 0.5rem;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   LAB 20-C  CONTACT: background photo + semi-transparent white overlay
+   ========================================================================== */
+#contact {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)),
+    url("../images/contact-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  min-height: 40vh;
+}
+
+/* ==========================================================================
+   LAB 20-D  ASIDE, FOOTER, DIALOG BACKDROP
+   ========================================================================== */
+aside {
+  padding: 1rem 1.25rem;
+  border-left: 6px solid hsl(37, 91%, 55%);
+  background-image: radial-gradient(circle at top left, #fff3dc, white 70%);
+  background-color: white;
+}
+
+footer {
+  background-color: #0d2c54;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+footer a:link,
+footer a:visited {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+dialog {
+  border: none;
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+dialog::backdrop {
+  background-color: rgba(11, 45, 85, 0.6);
+}
+
+/* ==========================================================================
+   LAB 16  PRINT STYLES
+   ========================================================================== */
+@media print {
+  body { font-size: 12pt; }
+  main { max-width: 18cm; }
+}
